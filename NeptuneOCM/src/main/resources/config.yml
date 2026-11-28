@@ -1,0 +1,16 @@
+# NeptuneOCM
+#
+# Kits listed here get OldCombatMechanics' 1.8 combat for every player in the match.
+# It is switched on when the match is created and switched off when the match ends
+# (or when a player forfeits/leaves, or quits the server).
+
+# Which OCM modeset to apply. Must exist under `modesets:` in OldCombatMechanics' config.yml.
+# NeptuneOCM enables exactly the modules that modeset lists, for the players in the match only.
+modeset: old
+
+# Easiest way to edit this: run /neptuneocm in-game and click kits in the menu.
+# Neptune kit names (as shown in /neptune, case-insensitive).
+# Use "*" to apply to every kit.
+kits:
+  - nodebuff
+  - sumo
