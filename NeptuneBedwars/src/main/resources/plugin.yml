@@ -1,0 +1,18 @@
+name: NeptuneBedwars
+version: ${project.version}
+main: dev.stratcube.neptunebedwars.NeptuneBedwars
+api-version: "26.2"
+description: Bedwars-style generators, chest shops, fireballs and bridge eggs for Neptune
+depend: [Neptune]
+
+commands:
+  nbw:
+    description: NeptuneBedwars admin command
+    usage: /nbw <gen|shop|status|reload>
+    aliases: [neptunebedwars]
+    permission: neptunebedwars.admin
+
+permissions:
+  neptunebedwars.admin:
+    description: Set up generators and shops
+    default: op

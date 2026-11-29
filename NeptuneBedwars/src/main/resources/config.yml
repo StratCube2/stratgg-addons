@@ -1,0 +1,82 @@
+# ---------------------------------------------------------------------------
+# NeptuneBedwars
+# A match runs in "bedwars mode" when its kit has Neptune's own "Bedwars" rule
+# enabled, OR the kit's name is listed here.
+# ---------------------------------------------------------------------------
+kits: []
+
+# Item generators. interval-ticks is how long between drops (20 ticks = 1s).
+# max-nearby stops a generator from piling up items nobody picks up.
+generators:
+  iron:
+    material: IRON_INGOT
+    amount: 1
+    interval-ticks: 20
+    max-nearby: 48
+    radius: 2.5
+  gold:
+    material: GOLD_INGOT
+    amount: 1
+    interval-ticks: 120
+    max-nearby: 16
+    radius: 2.5
+  diamond:
+    material: DIAMOND
+    amount: 1
+    interval-ticks: 600
+    max-nearby: 8
+    radius: 2.5
+  emerald:
+    material: EMERALD
+    amount: 1
+    interval-ticks: 1000
+    max-nearby: 4
+    radius: 2.5
+
+# Throwable fireball (right-click a Fire Charge)
+fireball:
+  enabled: true
+  cooldown-ticks: 10
+  speed: 1.2
+  explosion-power: 2.0
+  damage: 3.0
+  # Only blocks players placed are ever destroyed. These are never destroyed.
+  blast-proof: [END_STONE, OBSIDIAN, GLASS, TINTED_GLASS]   # any *GLASS* material is also protected
+
+# Bridge egg (right-click an Egg)
+bridge-egg:
+  enabled: true
+  max-blocks: 40
+  max-ticks: 60
+  y-offset: -2
+  start-distance: 2.5
+
+# Shops. Each shop is opened by right-clicking a chest registered with
+# /nbw shop add <arena> [shop]. The shop name here is what you pass to that command.
+# Item keys are just labels. cost is paid in items from the player's inventory.
+shops:
+  items:
+    title: "<yellow><bold>Item Shop"
+    rows: 4
+    items:
+      wool:        { slot: 10, material: WHITE_WOOL,      amount: 16, team-color: true, cost: { material: IRON_INGOT, amount: 4 } }
+      planks:      { slot: 11, material: OAK_PLANKS,      amount: 16, cost: { material: GOLD_INGOT, amount: 4 } }
+      end-stone:   { slot: 12, material: END_STONE,       amount: 12, cost: { material: IRON_INGOT, amount: 24 } }
+      stone-sword: { slot: 13, material: STONE_SWORD,     amount: 1,  cost: { material: IRON_INGOT, amount: 10 } }
+      iron-sword:  { slot: 14, material: IRON_SWORD,      amount: 1,  cost: { material: GOLD_INGOT, amount: 7 } }
+      diamond-sword: { slot: 15, material: DIAMOND_SWORD, amount: 1,  cost: { material: EMERALD, amount: 4 } }
+      shears:      { slot: 16, material: SHEARS,          amount: 1,  cost: { material: IRON_INGOT, amount: 20 } }
+      chain-armor: { slot: 19, material: CHAINMAIL_BOOTS, amount: 1,  equip: true, name: "<white>Chainmail Armor", cost: { material: IRON_INGOT, amount: 40 } }
+      iron-armor:  { slot: 20, material: IRON_BOOTS,      amount: 1,  equip: true, name: "<white>Iron Armor", cost: { material: GOLD_INGOT, amount: 12 } }
+      diamond-armor: { slot: 21, material: DIAMOND_BOOTS, amount: 1,  equip: true, name: "<white>Diamond Armor", cost: { material: EMERALD, amount: 6 } }
+      golden-apple: { slot: 22, material: GOLDEN_APPLE,   amount: 1,  cost: { material: GOLD_INGOT, amount: 3 } }
+      fireball:    { slot: 23, material: FIRE_CHARGE,     amount: 1,  name: "<red>Fireball", cost: { material: IRON_INGOT, amount: 40 } }
+      bridge-egg:  { slot: 24, material: EGG,             amount: 1,  name: "<aqua>Bridge Egg", cost: { material: EMERALD, amount: 1 } }
+      ender-pearl: { slot: 25, material: ENDER_PEARL,     amount: 1,  cost: { material: EMERALD, amount: 4 } }
+      tnt:         { slot: 28, material: TNT,             amount: 1,  cost: { material: GOLD_INGOT, amount: 4 } }
+      water-bucket: { slot: 29, material: WATER_BUCKET,   amount: 1,  cost: { material: GOLD_INGOT, amount: 3 } }
+
+messages:
+  not-enough: "<red>You need <white>{cost}<red> to buy that."
+  inventory-full: "<red>Your inventory is full."
+  bought: "<green>Purchased <white>{item}<green>."
