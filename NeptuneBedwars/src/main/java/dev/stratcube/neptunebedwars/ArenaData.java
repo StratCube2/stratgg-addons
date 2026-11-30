@@ -123,4 +123,23 @@ final class ArenaData {
         save();
         return true;
     }
+
+    int removeShopReferences(String shop) {
+        ConfigurationSection arenas = yaml.getConfigurationSection("arenas");
+        if (arenas == null) return 0;
+        int removed = 0;
+        for (String arena : arenas.getKeys(false)) {
+            ConfigurationSection shops = arenas.getConfigurationSection(arena + ".shops");
+            if (shops == null) continue;
+            for (String id : new ArrayList<>(shops.getKeys(false))) {
+                ConfigurationSection point = shops.getConfigurationSection(id);
+                if (point != null && shop.equalsIgnoreCase(point.getString("shop", ""))) {
+                    shops.set(id, null);
+                    removed++;
+                }
+            }
+        }
+        if (removed > 0) save();
+        return removed;
+    }
 }

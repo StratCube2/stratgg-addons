@@ -113,9 +113,19 @@ final class SessionManager {
         NeptuneAPI api = api();
         if (api == null) return null;
         IMatch match = api.getMatchService().getMatchApi(player);
+        if (match == null || match.getParticipant(player) == null) return null;
+        BedwarsSession s = byMatch.get(match.getUuid());
+        return s == null || s.isClosed() ? null : s;
+    }
+
+    /** Finds the bedwars session even for spectators or players who are not participants. */
+    BedwarsSession forPlayerInMatch(Player player) {
+        NeptuneAPI api = api();
+        if (api == null) return null;
+        IMatch match = api.getMatchService().getMatchApi(player);
         if (match == null) return null;
         BedwarsSession s = byMatch.get(match.getUuid());
-        if (s == null || s.isClosed() || match.getParticipant(player) == null) return null;
+        if (s == null || s.isClosed()) return null;
         return s;
     }
 

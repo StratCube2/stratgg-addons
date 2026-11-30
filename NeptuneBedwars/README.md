@@ -11,12 +11,19 @@ A match runs in bedwars mode if its kit has Neptune's **Bedwars** rule on, or th
     /nbw shop add <arena> [shop]     # look at the block; it becomes the shop chest
     /nbw gen list <arena>   /nbw shop list <arena>   /nbw gen remove <arena> <id>
     /nbw editor             # open the in-game shop editor (admins)
+    /nbw menu create <shop> [rows] [title...]
+    /nbw menu remove <shop>
     /nbw status   /nbw reload
 
-The shop editor lets admins choose a configured shop, add items by placing them into an empty
-slot, and edit an item's material, quantity, cost, currency, team-color behavior, armor equip
-behavior, and position by clicking it. Each shop opens as a 54-slot double-chest menu; the editor
-changes are saved to config.yml immediately.
+The shop editor lets admins create shops from its picker. Left-click a shop to edit its layout;
+right-click it for the title, row-count, and delete controls. Hold an item and click an empty shop
+slot to add it (the held item is not consumed). Click a shop item to edit its material, display name,
+quantity, cost, currency, team-color behavior, armor equip behavior, or remove it. Shift-click an
+item, then click another slot to move it or swap it with another item. Changes are saved immediately.
+Shop rows determine the size of the player-facing menu, and the picker supports multiple pages.
+
+Admins in survival can open registered shop chests in the base arena outside a match. During an
+active Bedwars match, any player in that match can open its registered shops.
 
 Use the BASE arena name. Duplicates (arena#N) get the same generators/shops shifted automatically.
 If you use duplicates, re-copy them after adding a shop chest so the chest block is in the snapshot

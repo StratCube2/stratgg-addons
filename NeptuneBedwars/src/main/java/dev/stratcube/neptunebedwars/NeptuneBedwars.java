@@ -35,6 +35,7 @@ public final class NeptuneBedwars extends JavaPlugin {
 
         Bukkit.getPluginManager().registerEvents(new MatchHooks(sessions), this);
         Bukkit.getPluginManager().registerEvents(new GameListener(this, sessions), this);
+        Bukkit.getPluginManager().registerEvents(shopEditor, this);
 
         BedwarsCommand command = new BedwarsCommand(this);
         var cmd = getCommand("nbw");

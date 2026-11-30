@@ -40,7 +40,7 @@ final class ShopMenu {
 
     static void open(Player player, BedwarsSession session, Settings.ShopMenuDef def) {
         Holder holder = new Holder(session, def);
-        Inventory inv = org.bukkit.Bukkit.createInventory(holder, 54, MM.deserialize(def.title()));
+        Inventory inv = org.bukkit.Bukkit.createInventory(holder, def.rows() * 9, MM.deserialize(def.title()));
         holder.inventory = inv;
         for (Settings.ShopEntry e : def.entries()) {
             if (e.slot() < 0 || e.slot() >= inv.getSize()) continue;
@@ -50,7 +50,8 @@ final class ShopMenu {
     }
 
     private static ItemStack display(Player player, BedwarsSession session, Settings.ShopEntry e) {
-        Material shown = e.teamColor() ? session.teamWool(player, e.give()) : e.give();
+        Material shown = e.teamColor() && session != null && session.hasParticipant(player)
+                ? session.teamWool(player, e.give()) : e.give();
         ItemStack stack = new ItemStack(shown, e.amount());
         ItemMeta meta = stack.getItemMeta();
         if (e.name() != null) meta.displayName(MM.deserialize("<!italic>" + e.name()));
@@ -68,7 +69,7 @@ final class ShopMenu {
         if (entry == null) return;
 
         BedwarsSession session = holder.session;
-        if (session.isClosed() || !session.hasParticipant(player)) {
+        if (session != null && session.isClosed()) {
             player.closeInventory();
             return;
         }
@@ -82,7 +83,8 @@ final class ShopMenu {
             return;
         }
 
-        Material give = entry.teamColor() ? session.teamWool(player, entry.give()) : entry.give();
+        Material give = entry.teamColor() && session != null && session.hasParticipant(player)
+                ? session.teamWool(player, entry.give()) : entry.give();
         ItemStack stack = new ItemStack(give, entry.amount());
         if (entry.name() != null) {
             ItemMeta meta = stack.getItemMeta();

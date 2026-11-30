@@ -1,5 +1,9 @@
 package dev.stratcube.neptunebedwars;
 
+import dev.lrxh.api.NeptuneAPIProvider;
+import dev.lrxh.api.arena.IArena;
+import org.bukkit.GameMode;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Egg;
@@ -77,15 +81,17 @@ final class GameListener implements Listener {
     public void onInteract(PlayerInteractEvent event) {
         if (event.getHand() != EquipmentSlot.HAND) return;
         Player player = event.getPlayer();
-        BedwarsSession s = sessions.forPlayer(player);
-        if (s == null) return;
+        BedwarsSession s = sessions.forPlayerInMatch(player);
         Action action = event.getAction();
 
         if (action == Action.RIGHT_CLICK_BLOCK && event.getClickedBlock() != null) {
-            String shopId = s.shopAt(event.getClickedBlock().getLocation());
+            String shopId = s == null ? null : s.shopAt(event.getClickedBlock().getLocation());
+            if (shopId == null && s == null && player.getGameMode() == GameMode.SURVIVAL
+                    && player.hasPermission("neptunebedwars.admin")) {
+                shopId = configuredShopAt(event.getClickedBlock().getLocation());
+            }
             if (shopId != null) {
                 event.setCancelled(true);
-                if (!s.hasParticipant(player)) return;
                 Settings.ShopMenuDef def = plugin.settings().shop(shopId);
                 if (def == null) {
                     player.sendMessage(NeptuneBedwars.mm("<red>This shop ('" + shopId + "') isn't defined in config.yml."));
@@ -101,7 +107,7 @@ final class GameListener implements Listener {
         if (hand == null || hand.getType() != Material.FIRE_CHARGE || !plugin.settings().fireballEnabled) return;
 
         event.setCancelled(true);
-        if (!s.hasParticipant(player)) return;
+        if (s == null || !s.hasParticipant(player)) return;
 
         long now = System.currentTimeMillis();
         long last = fireballCooldown.getOrDefault(player.getUniqueId(), 0L);
@@ -114,6 +120,20 @@ final class GameListener implements Listener {
         fb.setYield((float) plugin.settings().fireballPower);
         fb.setIsIncendiary(false);
         fb.getPersistentDataContainer().set(fireballKey, PersistentDataType.BYTE, (byte) 1);
+    }
+
+    private String configuredShopAt(Location location) {
+        var api = NeptuneAPIProvider.getAPI();
+        if (api == null || location.getWorld() == null) return null;
+        for (IArena arena : api.getArenaService().getAllArenas()) {
+            if (arena.getName().contains("#") || arena.getMin() == null
+                    || !location.getWorld().equals(arena.getMin().getWorld())) continue;
+            for (ArenaData.ShopPoint shop : plugin.data().shops(arena.getName())) {
+                if (shop.x() == location.getBlockX() && shop.y() == location.getBlockY()
+                        && shop.z() == location.getBlockZ()) return shop.shop();
+            }
+        }
+        return null;
     }
 
     private boolean isOurFireball(Entity e) {
@@ -170,7 +190,8 @@ final class GameListener implements Listener {
     public void onShopClick(InventoryClickEvent event) {
         if (event.getView().getTopInventory().getHolder() instanceof ShopEditor.EditorHolder
                 || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ItemEditorHolder
-                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopPickerHolder) {
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopPickerHolder
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopSettingsHolder) {
             plugin.shopEditor().click(event);
             return;
         }
@@ -185,7 +206,8 @@ final class GameListener implements Listener {
     public void onShopDrag(InventoryDragEvent event) {
         if (event.getView().getTopInventory().getHolder() instanceof ShopEditor.EditorHolder
                 || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ItemEditorHolder
-                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopPickerHolder) {
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopPickerHolder
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopSettingsHolder) {
             plugin.shopEditor().drag(event);
             return;
         }
