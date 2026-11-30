@@ -8,7 +8,7 @@ depend: [Neptune]
 commands:
   nbw:
     description: NeptuneBedwars admin command
-    usage: /nbw <gen|shop|status|reload>
+    usage: /nbw <gen|shop|menu|item|editor|status|reload>
     aliases: [neptunebedwars]
     permission: neptunebedwars.admin
 

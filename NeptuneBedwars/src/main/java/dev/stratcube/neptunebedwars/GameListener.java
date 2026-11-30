@@ -168,6 +168,12 @@ final class GameListener implements Listener {
 
     @EventHandler
     public void onShopClick(InventoryClickEvent event) {
+        if (event.getView().getTopInventory().getHolder() instanceof ShopEditor.EditorHolder
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ItemEditorHolder
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopPickerHolder) {
+            plugin.shopEditor().click(event);
+            return;
+        }
         if (!(event.getView().getTopInventory().getHolder() instanceof ShopMenu.Holder holder)) return;
         event.setCancelled(true);
         if (!(event.getWhoClicked() instanceof Player player)) return;
@@ -177,6 +183,12 @@ final class GameListener implements Listener {
 
     @EventHandler
     public void onShopDrag(InventoryDragEvent event) {
+        if (event.getView().getTopInventory().getHolder() instanceof ShopEditor.EditorHolder
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ItemEditorHolder
+                || event.getView().getTopInventory().getHolder() instanceof ShopEditor.ShopPickerHolder) {
+            plugin.shopEditor().drag(event);
+            return;
+        }
         if (event.getView().getTopInventory().getHolder() instanceof ShopMenu.Holder) event.setCancelled(true);
     }
 

@@ -40,7 +40,7 @@ final class ShopMenu {
 
     static void open(Player player, BedwarsSession session, Settings.ShopMenuDef def) {
         Holder holder = new Holder(session, def);
-        Inventory inv = org.bukkit.Bukkit.createInventory(holder, def.rows() * 9, MM.deserialize(def.title()));
+        Inventory inv = org.bukkit.Bukkit.createInventory(holder, 54, MM.deserialize(def.title()));
         holder.inventory = inv;
         for (Settings.ShopEntry e : def.entries()) {
             if (e.slot() < 0 || e.slot() >= inv.getSize()) continue;

@@ -40,6 +40,7 @@ final class BedwarsCommand implements TabExecutor {
         send(to, "<gray>/nbw gen remove <arena> <id>  |  /nbw gen list <arena>");
         send(to, "<gray>/nbw shop add <arena> [shop]  <dark_gray>(look at the block that becomes the chest)");
         send(to, "<gray>/nbw shop remove <arena> <id>  |  /nbw shop list <arena>");
+        send(to, "<gray>/nbw editor  <dark_gray>(open the in-game shop editor)");
         send(to, "<gray>/nbw status  |  /nbw reload");
     }
 
@@ -59,6 +60,12 @@ final class BedwarsCommand implements TabExecutor {
                 send(sender, "<yellow>Generator types: <white>" + String.join(", ", plugin.settings().generatorIds()));
                 send(sender, "<yellow>Shops: <white>" + String.join(", ", plugin.settings().shopIds()));
             }
+            case "editor" -> {
+                if (sender instanceof Player player) plugin.shopEditor().openEditor(player);
+                else send(sender, "<red>The shop editor can only be opened in-game.");
+            }
+            case "menu" -> plugin.shopEditor().menu(sender, args);
+            case "item" -> plugin.shopEditor().item(sender, args);
             case "gen", "generator" -> generators(sender, args);
             case "shop" -> shops(sender, args);
             default -> usage(sender);
@@ -222,8 +229,11 @@ final class BedwarsCommand implements TabExecutor {
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         List<String> out = new ArrayList<>();
+        if (args.length > 1 && (args[0].equalsIgnoreCase("menu") || args[0].equalsIgnoreCase("item"))) {
+            return plugin.shopEditor().complete(args);
+        }
         switch (args.length) {
-            case 1 -> out.addAll(List.of("gen", "shop", "status", "reload"));
+            case 1 -> out.addAll(List.of("gen", "shop", "menu", "item", "editor", "status", "reload"));
             case 2 -> {
                 if (args[0].equalsIgnoreCase("gen") || args[0].equalsIgnoreCase("shop")) {
                     out.addAll(List.of("add", "remove", "list"));

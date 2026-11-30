@@ -14,6 +14,7 @@ public final class NeptuneBedwars extends JavaPlugin {
     private Settings settings;
     private ArenaData data;
     private SessionManager sessions;
+    private ShopEditor shopEditor;
 
     @Override
     public void onEnable() {
@@ -30,6 +31,7 @@ public final class NeptuneBedwars extends JavaPlugin {
         data = new ArenaData(this);
         data.load();
         sessions = new SessionManager(this);
+        shopEditor = new ShopEditor(this);
 
         Bukkit.getPluginManager().registerEvents(new MatchHooks(sessions), this);
         Bukkit.getPluginManager().registerEvents(new GameListener(this, sessions), this);
@@ -65,6 +67,8 @@ public final class NeptuneBedwars extends JavaPlugin {
     ArenaData data() { return data; }
 
     SessionManager sessions() { return sessions; }
+
+    ShopEditor shopEditor() { return shopEditor; }
 
     static Component mm(String text) {
         return MiniMessage.miniMessage().deserialize(text);
